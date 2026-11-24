@@ -39,6 +39,8 @@
 \keywords{dark matter, skipper-CCDs, CubeSat, mission concept, Axions, Axion-like particles}
 ]
 
+\section{Nomenclature}
+
 \section{Introduction}
 
 For years, scientists have tried to understand the nature of dark matter, an elusive component of the cosmic mass budget that shapes galaxies, yet remains a mystery and is almost entirely invisible to our most advanced telescopes. Dark matter is theorized to give galaxies mass, generating extra gravity that prevents them from tearing apart due to their rotational speeds\cite{cernDarkMatter}. Most dark matter searches operate underground, such as the SuperCDMS and LUX-ZEPLIN experiments, but the Earth's atmosphere and crust can scatter or shield some faint dark matter signals~\cite{alpine2025darkness}.
@@ -59,19 +61,18 @@ The purpose of this paper is to investigate the feasibility of adapting a Skippe
 This study addresses the following research question:
 
 \begin{quote}
-``Which astrophysical ALP source channels can a LEO X-ray observatory identify through conversion in Earth's magnetic field, and what instrument and observing strategy make those signals measurable against particle and diffuse X-ray backgrounds?''
+``How feasible is it for a LEO X-ray observatory to identify solar ALPs through conversion in Earth's magnetic field, and what instrument and observing strategy make the signal measurable against particle and diffuse X-ray backgrounds?''
 \end{quote}
 
- The dark matter channel and its accessibility by an observatory-class CubeSat will be explored by four specific guiding questions:
+ The dark matter channel and its accessibility by an observatory-class CubeSat will be explored by three specific guiding questions:
 
 \begin{enumerate}
-  \item How feasible is a cosmological ALP source channel for a LEO CubeSat using Skipper-CCDs, assuming conversion in Earth's magnetic field?
   \item How feasible is a solar ALP source channel for a LEO CubeSat using Skipper-CCDs, assuming conversion in Earth's magnetic field?
-  \item How should the CubeSat's pointing strategy and observing constraints be set to observe whichever ALP channel is feasible?
-  \item How should the CubeSat monitor backgrounds, including with proxies, control exposures, and a particle monitor, to distinguish a feasible channel's signal?
+  \item How should the CubeSat's pointing strategy and observing constraints be set to observe the solar ALP channel?
+  \item How should the CubeSat monitor backgrounds, including with proxies, control exposures, and a particle monitor, to distinguish the solar ALP signal?
 \end{enumerate}
 
-To address these questions, this paper evaluates the theoretical and operational feasibility of detecting ALPs from LEO. First, analysis of the expected X-ray signals is performed for both cosmological and solar ALP channels using the inverse Primakoff effect to determine which source produces a viable signal within the threshold for detection of Skipper-CCDs. Based on the channel selected, the study drafts an optimized orbital pointing strategy that uses the Earth's magnetic field  and orbital geometry to maximize the detection probability of ALPs. 
+To address these questions, this paper evaluates the theoretical and operational feasibility of detecting ALPs from LEO. First, analysis of the expected X-ray signals from the solar ALP channel using the inverse Primakoff effect to determine if it produces a viable signal within the threshold for detection of Skipper-CCDs. The study then drafts an optimized orbital pointing strategy that uses the Earth's magnetic field  and orbital geometry to maximize the detection probability of solar ALPs. 
 
 \section{Science Motivation}
 
@@ -125,27 +126,91 @@ The 2008 feasibility study of geomagnetic conversion of solar axions into X-rays
 
 For a CubeSat, the importance of this mechanism is that the Earth's magnetic field acts as the conversion region, eliminating the need for large laboratory magnets. The spacecraft would instead require an X-ray detector capable of observing converted photons, along with a pointing strategy that selects favorable conversion geometries. However, the relatively small conversion probability means that the detector area and background filtering become major considerations in determining whether the signal is measurable.
 
-\section{Cosmological and Solar ALP Channels}
+\section{Cosmological and Solar ALP Channels }
 
-ALPs may originate from different astrophysical environments, and the properties of their resuting signals depend on their production mechanisms and interactions with electromagnetic fields. This study considers two possible source channels: cosmological and solar. The differences in their expected energy distributions, arrival directions and detection mechanisms are important when determining which channel is better suited for observation using a CubeSat equipped with Skipper-CCDs and potentially, optics. 
+ALPs may originate from different astrophysical environments, and the properties of their resuting signals depend on their production mechanisms and interactions with electromagnetic fields. There are two possible source channels: cosmological and solar. 
 
 \subsection{Cosmological ALP Channel} 
 
-The cosmological channel considers ALPs that may have been produced in the early universe or through distant astrophysical processes. (work in progress)
-% Depending on their mass, lifetime, and interaction strength, these particles may contribute to the dark matter population or produce observable radiation through their decay into photons.
-% One possible signature is an additional contribution to  the cosmic background, which consists of diffuse electromagnetic radiation originating from outside the Milky Way. 
+The cosmological channel considers ALPs that may have been produced in the early universe or through distant astrophysical processes. Depending on their mass, lifetime, and interaction strength, these particles may contribute to the dark matter population or produce observable radiation through their decay into photons. One possible signature is an additional contribution to the cosmic background, which consists of diffuse electromagnetic radiation originating from outside the Milky Way\cite{porrasbedmar2024decaying}. 
 
-% Upon investigating the contribution of decaying ALP dark matter to the cosmic background, particularly across optical and X-ray energy bands, a model was proposed. In this model, ALPs decay into two photons, producing radiation that contributes to the observed cosmic background.  
+If relativistic ALPs from distant sources reach the Earth, some could also convert into X-rays in the Earth's magnetic field. The probability of this conversion is very low for a weak ALP-photon coupling, and a diffuse signal is difficult to distinguish from the X-ray background as it does not come from a well defined direction\cite{yamamoto2020alp, davoudiasl2008gecosax}. In comparison, the solar channel has a known source channel, the Sun, that can be used to set the CubeSat's pointing strategy. 
 
 \subsection{Solar ALP Channel}
 
-Figure~\ref{fig:geometry} shows the conversion geometry associated with solar ALPs. (work in progress)
+In the solar channel, ALPs can be produced when thermal photons in the Sun interact with the electric fields of charged particles in the solar plasma. This process is called the Primakoff effect. Since the ALPs originate from within the Sun, they arrive from a known direction and have an energy distribution that can be used to estimate the expected X-ray signal. The reference model uses the CAST fit for the differential flux at Earth\cite{cast2024extended}.
+
+\begin{equation}
+    \frac{\mathrm{d}\Phi_a}{\mathrm{d}E}
+ = 6.02\times10^{10}
+ \left(\frac{g_{a\gamma}}{g_0}\right)^2
+ x^{2.481}\exp(-x/1.205)
+ \ \mathrm{cm^{-2}\,s^{-1}\,keV^{-1}},
+\label{eq:flux}
+\end{equation}
+
+with $x=E/(1~\mathrm{keV})$ and $g_0=10^{-10}~\mathrm{GeV}^{-1}$. The incident number spectrum peaks near 3 keV and has a mean energy of 4.2 keV. These energies motivate the evaluation of the full response across the 1-10 keV analysis band. The detected spectrum is further influenced by atmospheric transmission and payload effective area and can peak at a different energy.
+
+\section{Model}
+
+\subsection{Observation Geometry}
+
+The GECOSAX study looked at how the Earth can block direct X-rays from the Sun while its magnetic field provides a region for the solar ALPs to convert\cite{davoudiasl2008gecosax}. In umbra, the instrument points towards the apparent position of the Sun through the Earth. Direct solar X-rays are absorbed on the occulted sight line. Weakly interacting solar ALPs can travel through the Earth, and X-rays produced on the spacecraft side can reach the CCDs if the remaining atmospheric column is sufficiently transparent. As the spacecraft approaches the limb, the path through the near-side magnetic field increases, while ordinary solar emission can leak into or scatter into the field of view. Exposure selection therefore uses both the Sun ray geometry and the expected background. 
+
+Fig. \ref{fig:geometry} shows the conversion geometry associated with solar ALPs. The figure shows the plane containing the Sun direction and the geomagnetic dipole axis at a given time. A Sun-directed ray from the anti-Sun point extends about 400 km to the 60 km shell. A sampled grazing ray extends 1769 km. The brighter rays near the limb illustrate the gain from longer paths, while the low integral regions on either side occur where the field lies approximately along the ray. The 60 km point is the ray-tracing cut-off used in the visualization. Photon survival is evaluated separately as a function of energy and atmospheric column. The slice samples locations on a 500 km altitude orbit and represents a geometry snapshot.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{figures/geometry.png}
-    \caption{The geometry of the plane containing the Sun direction and the geomagnetic dipole axis at the same time. Each colored line is the ray from a position on the 500 km orbit (solid circle) toward the Sun, ending at the 60 km shell (dotted). Color gives strength of the magnetic field from IGRF-14, and red arrows show the local field direction. Dashed lines mark the edge of the Earth's shadow, and thin blue curves are dipole field lines for orientation. Two effects set the conversion strength. The first is path length: 440 km straight down at the anti-Sun point, against 1770 km for a ray skimming the atmosphere. The second is the angle between the ray and the field: where the field turns parallel to the ray, conversion vanishes}
+    \caption{Sun-dipole plane at 01:36:30 UTC on 19 October 2026. Rays run from the 500 km spacecraft shell toward the Sun and terminate at the 60 km shell. Color shows the magnitude of the IGRF-14 transverse-field integral in T.m. Red arrows show the local field direction at the spacecraft. Thin blue dotted lines provide the dipole axis orientation. Dashed lines mark rays tangent to the 60 km shell.}
+    % \caption{The geometry of the plane containing the Sun direction and the geomagnetic dipole axis at the same time. Each colored line is the ray from a position on the 500 km orbit (solid circle) toward the Sun, ending at the 60 km shell (dotted). Color gives strength of the magnetic field from IGRF-14, and red arrows show the local field direction. Dashed lines mark the edge of the Earth's shadow, and thin blue curves are dipole field lines for orientation. Two effects set the conversion strength. The first is path length: 440 km straight down at the anti-Sun point, against 1770 km for a ray skimming the atmosphere. The second is the angle between the ray and the field: where the field turns parallel to the ray, conversion vanishes}
     \label{fig:geometry}
+\end{figure}
+
+\subsection{Conversion and Count Model}
+
+At each time step, the numerical model propagates the spacecraft state with fourth-order Runge-Kutta integration including the $J_2$ gravity perturbation term. The spacecraft position and solar direction are expressed in a common Earth-fixed frame. Along the ray, the IGRF-14 field is projected transverse to the line of sight using $\mathbf B_\perp=\mathbf B-(\mathbf B\cdot\hat{\mathbf k})\hat{\mathbf k}$, with $\hat{\mathbf k}$ directed towards the Sun. For a distance $s$ measured outward from the detector, the model uses the path dependent weak-mixing expression\cite{davoudiasl2008gecosax}
+
+\begin{equation}
+    P_{a\to\gamma}(E,t)=\frac{g_{a\gamma}^2}{4}
+\left\|\int_0^L \mathbf B_\perp(s,t)
+  e^{i\phi(s,E,t)-\tau(s,E,t)/2}\,\mathrm ds\right\|^2,
+\end{equation}
+
+where 
+
+\begin{equation}
+    \phi=\int_0^s (m_a^2-m_\gamma^2)/(2E)\,\mathrm ds' 
+\end{equation}
+
+and $\tau$ is the optical depth between the conversion point and the detector. The path calculation uses NRLMSIS 2.1 density with dry-air attenuation and dispersion approximations. Rays that intersect the 60 km shell terminate there. Other rays continue to the integration range limit. A sign reversal of the transverse field can reduce the integral even on a long ray. Photon absorption also reduces contributions from a grazing path when its column density is large. 
+
+The expected signal integrates over the accepted live intervals and the energy band,
+
+\begin{equation}
+    N_s=\int_{\mathcal T}\!\int_{E_1}^{E_2}
+ \frac{\mathrm d\Phi_a}{\mathrm dE}\,
+ P_{a\to\gamma}(E,t)\,A_{\rm eff}(E,t)\,\mathrm dE\,\mathrm dt.
+\label{eq:counts}
+\end{equation}
+
+The orbit model applies an Earthward Sun-ray criterion with a 120 km grazing threshold. In the saved run, the reference orbit has an altitude of 500 km and inclination of $51.6^\circ$. One orbit is sampled at each of four epochs distributed through the year, using 60 s bins. The saved calculation uses the low-mass benchmark $m_a=0$. The mean counts per orbit are scaled to one year with unit live fraction in the accepted intervals. This estimates the exposure for comparing concepts. A flight observation schedule would additionally account for acquisition, slews, radiation exclusions, and pointing stability.
+
+\section{Optics and Trade Study}
+
+\subsection{Payload Configuration}
+
+The first configuration considered in the trade study is a bare 10 cm$^2$ CCD behind a circular aperture with a modeled $10^\circ$ half-cone cutoff. The focusing cases are square-pore lobster-eye optics with focal lengths of 30 cm (6U), 40 cm (8U), and 60 cm (linear 6U). The 30 and 40 cm cases use a modeled $20\times9$ cm entrance aperture. The 60 cm case uses $9\times9$ cm. All four cases assume a 50 $\mu$m active silicon depth. Flight and concept studies provide precedent for compact lobster-eye instrumentation\cite{baca2016vzlusat, daniel2022xray}. The apertures and focal lengths here are geometric design assumptions.
+
+The lobster-eye optic uses small, iridium-coated pores to focus X-rays onto the CCD. Some X-rays form a central spot, while others spread into cross-shaped arms or remain unfocused. The model counts photons within a square centered on the spot, with sides twice the modeled spot width. A longer focal length lets X-rays strike the pore walls at shallower angles, which can help reflect higher-energy photons. The linear 6U design also has a different aperture size, so both changes affect how many photons it collects. The longer design also needs more room for the optical path, detector, and support hardware. 
+
+Fig. \ref{fig:area} shows how much collecting area each design has at the energies where most solar ALPs are expected. The bare CCD collects more signal photons, while the lobster-eye optic concentrates its signal onto a smaller part of the CCD. Counting events in this smaller region also reduces the number of background events from particles. If the spacecraft pointing shifts or the spot spreads out, a larger region may be needed to keep the same fraction of the signal. This would allow more background events into the measurement. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_area.png}
+\caption{Solar Primakoff spectrum at $g_{a\gamma}=g_0$ (top) and modeled on-axis effective area including 50 $\mu$m silicon quantum efficiency (bottom). The bare CCD has the highest effective area across the band. Among the lobster-eye concepts, the 60 cm layout provides the most collecting area near the solar spectral peak.}
+\label{fig:area}
 \end{figure}
 
 \clearpage
