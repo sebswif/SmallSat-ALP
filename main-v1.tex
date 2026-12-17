@@ -34,23 +34,63 @@
 \twocolumn[
 \maketitle
 \begin{abstract}
-% TODO: Add a concise summary of the problem, approach, and key findings.
+
+This study evaluates whether a Skipper-CCD CubeSat in low Earth orbit could observe X-rays produced when solar axion-like particles (ALPs) convert in the Earth's magnetic field. A bare CCD based on the DarkNESS detector approach is compared with three lobster-eye payloads with focal lengths of 30, 40, and 60 cm. The model combines the solar ALP spectrum, geomagnetic conversion, atmospheric attenuation, and detector response over 1-10 keV. Signal and background counts from four sampled orbits at 500 km altitude and $51.6^\circ$
+inclination are averaged and scaled to one year. At a reference coupling of $10^{-10}\, \mathrm{GeV}^{-1}$, the bare CCD is expected to collect 61.6 signal counts and $2.99\times10^6$ background counts. The 60 cm payload is expected to collect 16.3 signal counts and about 9605 background counts. Its smaller extraction region reduces the background enough to offset the loss of signal, giving the lowest projected 95\% upper limit on the ALP-photon coupling, $1.86\times10^{-10}\,\mathrm{GeV}^{-1}$. This is about 32\% lower than the bare CCD projection and about 3.2 times the published low-mass CAST limit. The benefit of focusing in flight depends on the particle background, the size of the focused spot, and solar X-ray contamination near Earth's limb. 
+
 \end{abstract}
-\keywords{dark matter, skipper-CCDs, CubeSat, mission concept, Axions, Axion-like particles}
+\keywords{Dark Matter, Skipper-CCDs, CubeSat, Mission Concept, Axions, Axion-like particles}
 ]
 
 \section{Nomenclature}
+
+\begin{description}
+  \item[$A_{\mathrm{eff}}$] Effective collecting area for X-rays
+    \item[$A_{\mathrm{ext}}$] Physical CCD area used to count events
+    \item[$\mathbf{B}$] Geomagnetic field
+    \item[$B_T$, $\mathbf{B}_{\perp}$] Magnitude and vector of the magnetic
+    field component perpendicular to the ray
+    \item[$\mathrm{d}\Phi_a/\mathrm{d}E$] Differential solar ALP flux at Earth
+    \item[$E$, $E_a$] ALP energy, approximately equal to the converted
+    photon energy
+    \item[$E_1$, $E_2$] Lower and upper bounds of the analysis energy band
+    \item[$g_{a\gamma}$] ALP-photon coupling
+    \item[$g_0$] Reference coupling, $10^{-10}\,\mathrm{GeV}^{-1}$
+    \item[$g_{95}$] Projected 95\% upper limit on the ALP-photon coupling
+    \item[$J_2$] Leading correction for Earth's oblateness in the gravity model
+    \item[$\hat{\mathbf{k}}$] Unit vector directed from the spacecraft
+    toward the Sun
+    \item[$L$] Conversion path length used in the ray integral
+    \item[$m_a$, $m_\gamma$] ALP mass and effective photon mass
+    \item[$N_s$, $N_b$] Expected signal and background counts
+    \item[$N_{95}$] 95\% upper credible limit on the mean signal count
+    \item[$P_{a\to\gamma}$] Probability that an ALP converts into a photon
+    \item[$q$] ALP-photon momentum difference in vacuum
+    \item[$s$] Distance along the ray measured outward from the detector
+    \item[$t$] Time along the orbit
+    \item[$\mathcal{T}$] Set of accepted observing intervals
+    \item[$\phi$] Phase difference accumulated along the ray
+    \item[$\tau$] X-ray optical depth from the conversion point to the detector
+\end{description}
+
 
 \section{Introduction}
 
 For years, scientists have tried to understand the nature of dark matter, an elusive component of the cosmic mass budget that shapes galaxies, yet remains a mystery and is almost entirely invisible to our most advanced telescopes. Dark matter is theorized to give galaxies mass, generating extra gravity that prevents them from tearing apart due to their rotational speeds\cite{cernDarkMatter}. Most dark matter searches operate underground, such as the SuperCDMS and LUX-ZEPLIN experiments, but the Earth's atmosphere and crust can scatter or shield some faint dark matter signals~\cite{alpine2025darkness}.
 
-Charge-Coupled Devices (CCDs) are silicon-based detectors that detect ionizing radiation and convert it into digital signals or a quantitative dataset. These devices are based on the photoelectric effect. The surface of a CCD is divided into squares called “pixels” and when a photon strikes a pixel, it knocks the electrons free, after which these charges are measured and converted into an image. Skipper-CCDs are an advanced version of traditional CCDs and have significantly less readout noise compared to standard CCDs. In a standard CCD, the pixel charge is dumped onto the output node, measured once and drained, losing the charge packet. However, a Skipper CCD has a modified output stage that allows this charge to be measured and “skipped” back and forth for repeated, non-destructive, and independent measurements. Averaging these measurements supports searches for low-energy ionization and X-ray events~\cite{alpine2025darkness}.
+Charge-Coupled Devices (CCDs) are silicon-based detectors that detect ionizing radiation and convert it into digital signals or a quantitative dataset. These devices are based on the photoelectric effect. The surface of a CCD is divided into squares called “pixels” and when a photon strikes a pixel, it knocks the electrons free, after which these charges are measured and converted into an image. Skipper-CCDs are an advanced version of traditional CCDs and have significantly less readout noise compared to standard CCDs. In a standard CCD, the pixel charge is dumped onto the output node, measured once and drained, losing the charge packet. However, a Skipper-CCD has a modified output stage that allows this charge to be measured and “skipped” back and forth for repeated, non-destructive, and independent measurements. Averaging these measurements supports searches for low-energy ionization and X-ray events~\cite{alpine2025darkness}.
 
-DarkNESS is a 6U CubeSat deployed in Low Earth Orbit (LEO) that serves as both a targeted dark matter search and a technology demonstration for Skipper-CCDs in the space environment. It aims to detect dark matter through Skipper-CCDs, which have demonstrated laboratory sensitivity to X-rays from hypothetical dark matter decay. Operating Skipper-CCDs in LEO avoids Earth's shielding effects that limit underground experiments and is useful for observing X-ray signals and dark matter model signals, which are attenuated in Earth's atmosphere before reaching underground instruments. The published design has two main scientific objectives: search for strongly interacting sub-GeV dark matter and search for X-rays from dark matter decay \cite{alpine2025darkness}.
+DarkNESS is a 6U CubeSat designed to operate in Low Earth Orbit (LEO) that serves as both a targeted dark matter search and a technology demonstration for Skipper-CCDs in the space environment. It aims to detect dark matter through Skipper-CCDs, which have demonstrated laboratory sensitivity to X-rays from hypothetical dark matter decay. Operating Skipper-CCDs in LEO avoids Earth's shielding effects that limit underground experiments and is useful for observing X-ray signals and dark matter model signals, which are attenuated in Earth's atmosphere before reaching underground instruments. The published design has two main scientific objectives: search for strongly interacting sub-GeV dark matter and search for X-rays from dark matter decay \cite{alpine2025darkness}. Fig.~\ref{DarkNESS Skipper-CCD} shows the Skipper-CCDs that will be flown on DarkNESS.
 
 
-Although the DarkNESS detector configuration is suitable for its proposed scientific objectives, its wide field of view and non-focusing design presents limitations for other astrophysical observations. The CubeSat's bare detectors observe a large area without using focusing instruments to concentrate signals at one point on the detector. A bare detector is useful when searching for diffuse signals distributed over a large section of the sky, but it also allows photons from unrelated astrophysical sources to contribute to the measured background. There are other branches of dark matter theory that could benefit from an optical design, as it collects photons over a large field of view and concentrates them onto a smaller detector region. 
+Although the DarkNESS detector configuration is suitable for its proposed scientific objectives, its wide field of view and non-focusing design present limitations for other astrophysical observations. The CubeSat's bare detectors observe a large area without using focusing instruments to concentrate signals at one point on the detector. A bare detector is useful when searching for diffuse signals distributed over a large section of the sky, but it also allows photons from unrelated astrophysical sources to contribute to the measured background. There are other branches of dark matter theory that could benefit from an optical design, as it collects photons over a large field of view and concentrates them onto a smaller detector region. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/MCM-hep1 (1).png}
+    \caption{DarkNESS multi-chip module with four Skipper-CCDs\cite{alpine2025darkness}.}
+    \label{DarkNESS Skipper-CCD}
+\end{figure}
 
 One possible application of an optical design is the search for Axion-Like Particles (ALPs), which are hypothetical pseudoscalar particles that may be connected to dark matter and early-universe physics. Depending on their properties, ALPs may contribute to dark matter, be produced within astrophysical environments, or generate observable photons through interactions with electromagnetic fields. Studies have investigated the contribution of decaying ALPs to the cosmic radiation background and the possibility of detecting solar axions through their conversion into X-rays in the Earth's magnetic field \cite{porrasbedmar2024decaying,davoudiasl2008gecosax}.
 
@@ -64,7 +104,7 @@ This study addresses the following research question:
 ``How feasible is it for a LEO X-ray observatory to identify solar ALPs through conversion in Earth's magnetic field, and what instrument and observing strategy make the signal measurable against particle and diffuse X-ray backgrounds?''
 \end{quote}
 
- The dark matter channel and its accessibility by an observatory-class CubeSat will be explored by three specific guiding questions:
+Three questions guide the feasibility study of the solar ALP channel:
 
 \begin{enumerate}
   \item How feasible is a solar ALP source channel for a LEO CubeSat using Skipper-CCDs, assuming conversion in Earth's magnetic field?
@@ -72,7 +112,7 @@ This study addresses the following research question:
   \item How should the CubeSat monitor backgrounds, including with proxies, control exposures, and a particle monitor, to distinguish the solar ALP signal?
 \end{enumerate}
 
-To address these questions, this paper evaluates the theoretical and operational feasibility of detecting ALPs from LEO. First, analysis of the expected X-ray signals from the solar ALP channel using the inverse Primakoff effect to determine if it produces a viable signal within the threshold for detection of Skipper-CCDs. The study then drafts an optimized orbital pointing strategy that uses the Earth's magnetic field  and orbital geometry to maximize the detection probability of solar ALPs. 
+This study estimates the X-ray signal from solar ALPs converting in Earth’s magnetic field. It compares a bare CCD with three focusing payloads and evaluates an observing rule that selects rays directed toward Earth based on the Sun-ray tangent altitude.
 
 \section{Science Motivation}
 
@@ -82,37 +122,35 @@ ALPs differ significantly from the standard Quantum Chromodynamics (QCD) axions,
 
 One of the most important properties of ALPs is their possible coupling to photons. This interaction provides a mechanism through which ALPs can be produced from photons, converted back into photons, or decay into photon pairs. Since ALPs are weakly interacting particles in many models, direct detection can be difficult. However, the photons involved with these processes may provide an indirect method of proving their existence. 
 
-The mass of an ALP, denoted by $m_a$, and its coupling to photons, denoted by $g_{a\gamma}$, are two important parameters used to determine the expected signal. The mass determines how easily an ALP can convert into a photon while traveling through a magnetic field and the coupling constant controls the strength of the interaction. A smaller coupling generally produces lower probability of conversion, making the resulting photon signal more difficult to distinguish from background radiation \cite{chakraborti2026probing, davoudiasl2008gecosax}. 
+The mass of an ALP, denoted by $m_a$, and its coupling to photons, denoted by $g_{a\gamma}$, are two important parameters used to determine the expected signal. The mass determines how easily an ALP can convert into a photon while traveling through a magnetic field, and the coupling constant controls the strength of the interaction. A smaller coupling generally lowers the conversion probability, making the resulting photon signal more difficult to distinguish from background radiation \cite{chakraborti2026probing, davoudiasl2008gecosax}. 
 
 \subsection{Inverse Primakoff Effect}
 
-The interactions between an ALP and the electromagnetic field are defined by an effective Lagrangian, a mathematical piece of field theory that allows an ALP to "convert" into a photon when exposed to an external magnetic field through the inverse Primakoff effect. The Lagrangian is defined as 
+The interactions between an ALP and the electromagnetic field are defined by an effective Lagrangian, a mathematical piece of field theory that allows an ALP to "convert" into a photon when exposed to an external magnetic field through the inverse Primakoff effect. The Lagrangian is defined as \cite{chakraborti2026probing} 
 
 \begin{equation}
 \mathcal{L} \supset -\frac{1}{4} g_{a\gamma} a F_{\mu\nu} \tilde{F}^{\mu\nu}.
 \end{equation}
 
-In this equation, $\mathcal{L}$ represents the effective interaction Lagrangian density, which describes the interaction between the axion or axion-like particle (ALP) field, denoted by $a$, and the electromagnetic field. The strength of this interaction is determined by the axion-photon coupling constant, $g_{a\gamma}$. The electromagnetic field itself is represented by the field tensor $F_{\mu\nu}$, while $\tilde{F}^{\mu\nu}$ denotes the dual electromagnetic field tensor. Finally, the subscripts and superscripts $\mu$ and $\nu$ serve as spacetime indices \cite{chakraborti2026probing}\textbf{}. 
+In this equation, $\mathcal{L}$ represents the effective interaction Lagrangian density, which describes the interaction between the axion or axion-like particle (ALP) field, denoted by $a$, and the electromagnetic field. The strength of this interaction is determined by the axion-photon coupling constant, $g_{a\gamma}$. The electromagnetic field itself is represented by the field tensor $F_{\mu\nu}$, while $\tilde{F}^{\mu\nu}$ denotes the dual electromagnetic field tensor. Finally, the subscripts and superscripts $\mu$ and $\nu$ serve as spacetime indices \cite{chakraborti2026probing}. 
 
- An ALP with a photon coupling can "convert" into a photon in a transverse magnetic field, approximately preserving its energy. The reference calculation assumes weak mixing, negligible absorption, and coherent conversion along the accepted ray\cite{yamamoto2020alp,davoudiasl2008gecosax}
+ An ALP with a photon coupling can "convert" into a photon in a transverse magnetic field, approximately preserving its energy. The reference calculation assumes weak mixing, negligible absorption, and coherent conversion along the accepted ray\cite{yamamoto2020alp,davoudiasl2008gecosax}.
 
- The Earth's magnetic field offers a naturally occurring environment for ALP-photon conversion. Although weaker than the fields generated by laboratory magnets, it extends over a significantly larger distance. An ALP traveling through this region may therefore have a non-zero probability of converting into a photon before reaching a detector \cite{davoudiasl2008gecosax}. For a simplified case involving a uniform transverse magnetic field, negligible absorption, and weak ALP-photon mixing, the conversion probability in vacuum can be written as
- \begin{equation}
-P_{a\rightarrow\gamma}
-=
-\left(\frac{g_{a\gamma}B_TL}{2}\right)^2
-\left[
-\frac{1-\cos(qL)}{(qL/2)^2}
-\right],
+ The Earth's magnetic field offers a naturally occurring environment for ALP-photon conversion. Although weaker than the fields generated by laboratory magnets, it extends over a significantly larger distance. An ALP traveling through this region may therefore have a non-zero probability of converting into a photon before reaching a detector \cite{davoudiasl2008gecosax}. For a simplified case involving a uniform transverse magnetic field, negligible absorption, and weak ALP-photon mixing, the conversion probability in vacuum can be written as~\cite{yamamoto2020alp}
+ 
+\begin{equation}
+P_{a\to\gamma} =
+\left(\frac{g_{a\gamma} B_T L}{2}\right)^2
+\left[\frac{2[1-\cos(qL)]}{(qL)^2}\right],
 \end{equation}
 
-where $B_T$ is the magnetic-field component perpendicular to the direction of propagation, $L$ is the conversion path length. The ALP-photon momentum transfer in vacuum is defined as 
+where $B_T$ is the magnetic-field component perpendicular to the direction of propagation and $L$ is the conversion path length. The ALP-photon momentum transfer in vacuum is defined as 
 
 \begin{equation}
 q \simeq \frac{m_a^2}{2E_a},
 \end{equation}
 
-where $E_a$ is the ALP energy. When $qL << 1$, the probability reduces to 
+where $E_a$ is the ALP energy. When $qL \ll 1$, the probability reduces to 
 
 \begin{equation}
 P_{a\rightarrow\gamma}
@@ -122,23 +160,23 @@ P_{a\rightarrow\gamma}
 
 This expression shows that the conversion probability increases with the square of the coupling strength, transverse magnetic field and line of  sight or path length. However, the actual geomagnetic field is not uniform and its direction and magnitude vary along the particle's trajectory. Atmospheric absorption and the changing spacecraft position must be factored in when calculating the observable signal \cite{yamamoto2020alp}.
 
-The 2008 feasibility study of geomagnetic conversion of solar axions into X-rays, commonly referred to as GECOSAX, investigated these effects. the analysis included spacecraft orbits, the spatial variation of Earth's magnetic field, atmospheric attenuation, and measured X-ray backgrounds. The study demonstrated that the geomagnetic conversion could, in theory, provide sensitivity to weak axion-photon couplings  using an orbiting X-ray telescope \cite{davoudiasl2008gecosax}.
+The 2008 feasibility study of geomagnetic conversion of solar axions into X-rays, commonly referred to as GECOSAX, investigated these effects. The analysis included spacecraft orbits, the spatial variation of Earth's magnetic field, atmospheric attenuation, and measured X-ray backgrounds. The study demonstrated that the geomagnetic conversion could, in theory, provide sensitivity to weak axion-photon couplings  using an orbiting X-ray telescope \cite{davoudiasl2008gecosax}.
 
 For a CubeSat, the importance of this mechanism is that the Earth's magnetic field acts as the conversion region, eliminating the need for large laboratory magnets. The spacecraft would instead require an X-ray detector capable of observing converted photons, along with a pointing strategy that selects favorable conversion geometries. However, the relatively small conversion probability means that the detector area and background filtering become major considerations in determining whether the signal is measurable.
 
 \section{Cosmological and Solar ALP Channels }
 
-ALPs may originate from different astrophysical environments, and the properties of their resuting signals depend on their production mechanisms and interactions with electromagnetic fields. There are two possible source channels: cosmological and solar. 
+ALPs may originate from different astrophysical environments, and the properties of their resulting signals depend on their production mechanisms and interactions with electromagnetic fields. There are two possible source channels: cosmological and solar. 
 
 \subsection{Cosmological ALP Channel} 
 
 The cosmological channel considers ALPs that may have been produced in the early universe or through distant astrophysical processes. Depending on their mass, lifetime, and interaction strength, these particles may contribute to the dark matter population or produce observable radiation through their decay into photons. One possible signature is an additional contribution to the cosmic background, which consists of diffuse electromagnetic radiation originating from outside the Milky Way\cite{porrasbedmar2024decaying}. 
 
-If relativistic ALPs from distant sources reach the Earth, some could also convert into X-rays in the Earth's magnetic field. The probability of this conversion is very low for a weak ALP-photon coupling, and a diffuse signal is difficult to distinguish from the X-ray background as it does not come from a well defined direction\cite{yamamoto2020alp, davoudiasl2008gecosax}. In comparison, the solar channel has a known source channel, the Sun, that can be used to set the CubeSat's pointing strategy. 
+If relativistic ALPs from distant sources reach the Earth, some could also convert into X-rays in the Earth's magnetic field. The probability of this conversion is very low for a weak ALP-photon coupling, and a diffuse signal is difficult to distinguish from the X-ray background as it does not come from a well-defined direction\cite{yamamoto2020alp, davoudiasl2008gecosax}. In comparison, the solar channel has a known source, the Sun, that can be used to set the CubeSat's pointing strategy. 
 
 \subsection{Solar ALP Channel}
 
-In the solar channel, ALPs can be produced when thermal photons in the Sun interact with the electric fields of charged particles in the solar plasma. This process is called the Primakoff effect. Since the ALPs originate from within the Sun, they arrive from a known direction and have an energy distribution that can be used to estimate the expected X-ray signal. The reference model uses the CAST fit for the differential flux at Earth\cite{cast2024extended}.
+In the solar channel, ALPs can be produced when thermal photons in the Sun interact with the electric fields of charged particles in the solar plasma. This process is called the Primakoff effect. Since the ALPs originate from within the Sun, they arrive from a known direction and have an energy distribution that can be used to estimate the expected X-ray signal. The model uses the CERN Axion Solar Telescope (CAST) solar Primakoff spectrum to estimate the differential ALP flux at Earth\cite{cast2007primakoff}.
 
 \begin{equation}
     \frac{\mathrm{d}\Phi_a}{\mathrm{d}E}
@@ -151,25 +189,106 @@ In the solar channel, ALPs can be produced when thermal photons in the Sun inter
 
 with $x=E/(1~\mathrm{keV})$ and $g_0=10^{-10}~\mathrm{GeV}^{-1}$. The incident number spectrum peaks near 3 keV and has a mean energy of 4.2 keV. These energies motivate the evaluation of the full response across the 1-10 keV analysis band. The detected spectrum is further influenced by atmospheric transmission and payload effective area and can peak at a different energy.
 
+\section{Optics and Payload Configuration}
+
+A lobster-eye optic uses a curved array of square pores coated with iridium to direct
+X-rays toward a detector. Fig.~\ref{fig:lobstereye} shows what
+happens to rays entering the pores. A ray that reflects once from each
+of two adjacent walls (two total reflections) is redirected in both transverse directions and
+contributes to the central spot. A ray that reflects from only one
+wall (one total reflection) is redirected in one direction and contributes to one arm of the
+cross. Rays that pass through without reflecting contribute to the
+unfocused component. The central spot is the part of the image used
+to define the extraction region in this study. A smaller region
+accepts fewer particle events, but it can also exclude some of the
+X-rays collected by the optic.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/fig_lobster_eye.png}
+    \caption{X-ray paths through a square-pore lobster-eye optic.
+    Double reflections contribute to the central spot, single
+    reflections form the cross-shaped arms, and unreflected rays
+    contribute to the unfocused component \cite{yuan2018einsteinprobe}.}
+    \label{fig:lobstereye}
+\end{figure}
+
+The trade study compares a bare CCD based on the DarkNESS detector approach with three CubeSat payloads that use lobster-eye X-ray optics. The bare configuration uses a $10 \text{ cm}^2$ CCD behind a circular aperture with a modeled $10^\circ$ half-cone cutoff. The focusing configurations use focal lengths of 30 cm (6U), 40 cm (8U), and 60 cm (linear 6U). The 30 and 40 cm designs use modeled entrance apertures of 20 x 9 cm, while the 60 cm design uses a 9 x 9 cm aperture.
+
+The entrance apertures were selected
+based on the spacecraft face perpendicular to the optical axis. The 30 cm 6U and 40 cm 8U layouts are
+two units wide and one unit tall across this face, allowing a modeled aperture of $20\times9$ cm. The 60 cm
+linear 6U places all six units along the optical axis to accommodate the longer focal length. Its front face is one unit wide and one unit tall, giving a modeled aperture of $9\times9$ cm. Although the linear layout has
+a smaller entrance aperture, its longer focal length allows shallower graze angles on the pore walls. In
+the model, the 60 cm optic has the largest effective collecting area of the three focusing designs near the
+solar spectrum peak. 
+
+The bare CCD configuration is based on the DarkNESS detector
+design. All four configurations assume an active silicon depth
+of $50~\mu\mathrm{m}$ and use the same silicon quantum efficiency
+model. This lets the trade study compare how the optics,
+aperture, and extraction region affect the expected counts
+under a common detector assumption. The calculation assumes
+no sensitivity gain from repeated Skipper-CCD readout. Compact lobster-eye instruments have been studied for small spacecraft
+where the available optical path and aperture are limited by the spacecraft envelope \cite{baca2016vzlusat, daniel2022xray}.
+
+Two areas are used in the comparison.
+The extraction area, $A_{\mathrm{ext}}$, is the physical area on the CCD from which events
+are counted. It is used to estimate the number of particle events
+accepted. The effective area, $A_{\mathrm{eff}}$, accounts for how efficiently incident X-rays are recorded within the extraction region. It varies with X-ray energy and accounts for how many photons reach the CCD and are recorded within the region used to count events. The trade study evaluates whether reducing the extraction area compensates for the decrease in effective area introduced by
+the optic.
+
 \section{Model}
 
-\subsection{Observation Geometry}
+\subsection{Orbit Propagation and Observation Geometry}
 
-The GECOSAX study looked at how the Earth can block direct X-rays from the Sun while its magnetic field provides a region for the solar ALPs to convert\cite{davoudiasl2008gecosax}. In umbra, the instrument points towards the apparent position of the Sun through the Earth. Direct solar X-rays are absorbed on the occulted sight line. Weakly interacting solar ALPs can travel through the Earth, and X-rays produced on the spacecraft side can reach the CCDs if the remaining atmospheric column is sufficiently transparent. As the spacecraft approaches the limb, the path through the near-side magnetic field increases, while ordinary solar emission can leak into or scatter into the field of view. Exposure selection therefore uses both the Sun ray geometry and the expected background. 
+The spacecraft is modeled at 500 km altitude and $51.6^\circ$
+inclination. The orbit code propagates its Cartesian state using
+fourth-order Runge-Kutta integration with central gravity and the
+$J_2$ perturbation. At each time interval, the spacecraft position and
+direction to the Sun are expressed in a common Earth-fixed frame.
+The code traces a ray from the spacecraft toward the center of
+the Sun and calculates its tangent altitude, which is the altitude at its
+closest approach to the Earth.
 
-Fig. \ref{fig:geometry} shows the conversion geometry associated with solar ALPs. The figure shows the plane containing the Sun direction and the geomagnetic dipole axis at a given time. A Sun-directed ray from the anti-Sun point extends about 400 km to the 60 km shell. A sampled grazing ray extends 1769 km. The brighter rays near the limb illustrate the gain from longer paths, while the low integral regions on either side occur where the field lies approximately along the ray. The 60 km point is the ray-tracing cut-off used in the visualization. Photon survival is evaluated separately as a function of energy and atmospheric column. The slice samples locations on a 500 km altitude orbit and represents a geometry snapshot.
+In the intended observing geometry, the Earth shields the
+detector from direct solar X-rays. Weakly interacting solar ALPs
+can pass through the Earth and convert into X-rays on the
+spacecraft side~\cite{davoudiasl2008gecosax}. The model selects rays directed toward the
+Earth with a Sun-center tangent altitude below 120 km.
+This threshold determines which time intervals contribute toward the count
+calculation. A separate 60 km shell provides an endpoint for
+the ray integral. The model traces each ray from the spacecraft toward the Sun until it first reaches the 60 km shell. If the ray misses the shell, the model traces it to the maximum distance set for the calculation. The atmospheric column between each point on the ray and the spacecraft determines how much an X-ray produced at that point is attenuated.
+
+Fig.~\ref{fig:geometry} shows Sun-directed rays in the plane
+containing the Sun direction and geomagnetic dipole axis. The
+brighter grazing paths have larger integrated transverse
+fields. The weaker regions show why path length alone is an
+incomplete measure of the conversion geometry. When the field
+is nearly parallel to the ray, only a small part contributes
+to conversion. Changes in the direction of the transverse field
+can also cause contributions from different parts of the ray
+to partly cancel.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{figures/geometry.png}
-    \caption{Sun-dipole plane at 01:36:30 UTC on 19 October 2026. Rays run from the 500 km spacecraft shell toward the Sun and terminate at the 60 km shell. Color shows the magnitude of the IGRF-14 transverse-field integral in T.m. Red arrows show the local field direction at the spacecraft. Thin blue dotted lines provide the dipole axis orientation. Dashed lines mark rays tangent to the 60 km shell.}
-    % \caption{The geometry of the plane containing the Sun direction and the geomagnetic dipole axis at the same time. Each colored line is the ray from a position on the 500 km orbit (solid circle) toward the Sun, ending at the 60 km shell (dotted). Color gives strength of the magnetic field from IGRF-14, and red arrows show the local field direction. Dashed lines mark the edge of the Earth's shadow, and thin blue curves are dipole field lines for orientation. Two effects set the conversion strength. The first is path length: 440 km straight down at the anti-Sun point, against 1770 km for a ray skimming the atmosphere. The second is the angle between the ray and the field: where the field turns parallel to the ray, conversion vanishes}
+    \caption{Sun-dipole plane at 01:36:30 UTC on 19 October 2026. Sun-directed rays start at 500 km altitude and end where they intersect the 60 km shell. Color shows the magnitude of the integrated transverse field in T m. The dashed lines mark rays tangent to the 60 km shell.}
     \label{fig:geometry}
 \end{figure}
 
-\subsection{Conversion and Count Model}
+\subsection{Geomagnetic Conversion}
 
-At each time step, the numerical model propagates the spacecraft state with fourth-order Runge-Kutta integration including the $J_2$ gravity perturbation term. The spacecraft position and solar direction are expressed in a common Earth-fixed frame. Along the ray, the IGRF-14 field is projected transverse to the line of sight using $\mathbf B_\perp=\mathbf B-(\mathbf B\cdot\hat{\mathbf k})\hat{\mathbf k}$, with $\hat{\mathbf k}$ directed towards the Sun. For a distance $s$ measured outward from the detector, the model uses the path dependent weak-mixing expression\cite{davoudiasl2008gecosax}
+The model uses the International Geomagnetic Reference Field, 14th Generation (IGRF-14) along each
+ray~\cite{igrf14}. With $\hat{k}$ directed toward the
+Sun, the transverse field is
+
+\begin{equation}
+    B_\perp = B - (B \cdot\hat{k})\hat{k}
+\end{equation}
+
+The conversion calculation integrates this vector along the ray
+in the weak-mixing limit \cite{davoudiasl2008gecosax}
 
 \begin{equation}
     P_{a\to\gamma}(E,t)=\frac{g_{a\gamma}^2}{4}
@@ -177,41 +296,280 @@ At each time step, the numerical model propagates the spacecraft state with four
   e^{i\phi(s,E,t)-\tau(s,E,t)/2}\,\mathrm ds\right\|^2,
 \end{equation}
 
-where 
+where s is distance outward from the detector and L is the ray integration length. The phase
 
 \begin{equation}
     \phi=\int_0^s (m_a^2-m_\gamma^2)/(2E)\,\mathrm ds' 
 \end{equation}
 
-and $\tau$ is the optical depth between the conversion point and the detector. The path calculation uses NRLMSIS 2.1 density with dry-air attenuation and dispersion approximations. Rays that intersect the 60 km shell terminate there. Other rays continue to the integration range limit. A sign reversal of the transverse field can reduce the integral even on a long ray. Photon absorption also reduces contributions from a grazing path when its column density is large. 
+accounts for the momentum difference between the ALP and photon.
+$m_\gamma$ is the effective photon mass in the atmosphere and the optical depth $\tau(s,E,t)$ accounts for absorption between
+the conversion point and the detector. Photon intensity is reduced by $e^{-\tau}$, which gives the factor $e^{\frac{-\tau}{2}}$ in the amplitude. The model uses the Naval Research Laboratory Mass Spectrometer and Incoherent Scatter Radar empirical atmosphere model (NRLMSIS 2.1) for the atmospheric density and dry air approximations for X-ray attenuation and dispersion \cite{emmert2022nrlmsis21}. The trade study sets $m_a = 0$ as a low-mass benchmark and includes the atmospheric terms.
 
-The expected signal integrates over the accepted live intervals and the energy band,
+\subsection{Optical and Detector Response}
+
+For the bare payload, the model applies the aperture
+and silicon quantum efficiency to the 10 cm$^2$ detector. For
+the lobster-eye payloads, it accounts for the open area of the
+pores, the dependence of iridium reflectance on energy and
+graze angle, and the fraction of X-rays that reach the selected
+detector region. The extraction region is a square centered
+on the focused spot with side length twice the modeled spot
+width. The effective area includes the photon response within
+this region, while the physical area of the square is used
+to calculate the accepted particle background.
+
+Fig.~\ref{fig:area} shows why the response near 3 keV matters.
+The incident solar spectrum peaks there, so a design that
+retains more effective area near the peak can collect more
+signal photons. The bare detector has the highest on-axis
+effective area throughout the plotted band. Among the three
+optics, the 60 cm design has the largest effective area near
+the peak. All three focusing curves fall toward the high-energy
+end of the band. The narrow drop near 1.84 keV is associated
+with the silicon K absorption edge in the detector response.
+The final count model weights each response curve by both the
+incident spectrum and the energy-dependent conversion probability.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{fig_area.png}
+    \caption{Incident solar Primakoff spectrum at $g_0$ (top)
+    and modeled on-axis effective area (bottom). The effective
+    area includes the quantum efficiency (QE) of 50 $\mu$m of
+    active silicon.}
+    \label{fig:area}
+\end{figure}
+
+\subsection{Signal and Background Counts}
+
+For each accepted time interval, the code multiplies the differential solar flux by the conversion probability and the payload effective area. Because conversion approximately preserves the ALP energy, the model evaluates the incident ALP spectrum and the detector's X-ray response at the same energy. It integrates the result over the energy band and the usable observing time to obtain the expected signal counts:
 
 \begin{equation}
     N_s=\int_{\mathcal T}\!\int_{E_1}^{E_2}
  \frac{\mathrm d\Phi_a}{\mathrm dE}\,
- P_{a\to\gamma}(E,t)\,A_{\rm eff}(E,t)\,\mathrm dE\,\mathrm dt.
+ P_{a\to\gamma}(E,t)\,A_{\rm eff}(E,t)\,\mathrm dE\,\mathrm dt ,
 \label{eq:counts}
 \end{equation}
 
-The orbit model applies an Earthward Sun-ray criterion with a 120 km grazing threshold. In the saved run, the reference orbit has an altitude of 500 km and inclination of $51.6^\circ$. One orbit is sampled at each of four epochs distributed through the year, using 60 s bins. The saved calculation uses the low-mass benchmark $m_a=0$. The mean counts per orbit are scaled to one year with unit live fraction in the accepted intervals. This estimates the exposure for comparing concepts. A flight observation schedule would additionally account for acquisition, slews, radiation exclusions, and pointing stability.
+where $\mathcal{T}$ contains the accepted intervals and $(E_1, E_2) = (1, 10)$ keV. The annual trade study uses 32 logarithmically spaced energy points and 60 s time intervals. It samples one orbit at each of
+four epochs spaced throughout 2026, averages the counts per orbit,
+and scales that mean by the number of orbital periods in one year. The model uses the full duration of each accepted time interval to calculate the expected counts. 
 
-\section{Optics and Trade Study}
+The background is calculated over the same accepted time intervals
+and energy band. The model includes diffuse cosmic X-rays,
+dark-Earth X-rays, and charged particles. The diffuse cosmic
+component depends on the visible sky and atmospheric transmission
+within the field of view. The dark-Earth component depends on
+the directions in the field of view that intersect the Earth.
+The model uses the payload's X-ray response to estimate how many photons from each background component the detector records. 
 
-\subsection{Payload Configuration}
+The predicted particle background depends on the detector area used
+to count events, $A_{\mathrm{ext}}$, and the spacecraft's position
+along the orbit. The model starts with a reference rate of
+$1.26\times10^{-3}$ counts cm$^{-2}$\,s$^{-1}$\,keV$^{-1}$ based on
+the Suzaku X-ray Imaging Spectrometer (XIS0) background level~\cite{yamamoto2020alp}. It then
+adjusts the rate using the local geomagnetic cutoff rigidity,
+which is the approximate minimum momentum per unit charge a
+particle needs to reach the spacecraft through Earth's magnetic
+field. A lower cutoff allows more charged particles to reach
+the spacecraft, increasing the predicted rate. The model applies
+this rate to the full 10 cm$^2$ of the bare CCD or to the smaller
+square centered on the focused spot for each lobster-eye design.
+The background estimates assume zero contribution from direct
+and scattered solar X-rays.
 
-The first configuration considered in the trade study is a bare 10 cm$^2$ CCD behind a circular aperture with a modeled $10^\circ$ half-cone cutoff. The focusing cases are square-pore lobster-eye optics with focal lengths of 30 cm (6U), 40 cm (8U), and 60 cm (linear 6U). The 30 and 40 cm cases use a modeled $20\times9$ cm entrance aperture. The 60 cm case uses $9\times9$ cm. All four cases assume a 50 $\mu$m active silicon depth. Flight and concept studies provide precedent for compact lobster-eye instrumentation\cite{baca2016vzlusat, daniel2022xray}. The apertures and focal lengths here are geometric design assumptions.
+\section{Results}
 
-The lobster-eye optic uses small, iridium-coated pores to focus X-rays onto the CCD. Some X-rays form a central spot, while others spread into cross-shaped arms or remain unfocused. The model counts photons within a square centered on the spot, with sides twice the modeled spot width. A longer focal length lets X-rays strike the pore walls at shallower angles, which can help reflect higher-energy photons. The linear 6U design also has a different aperture size, so both changes affect how many photons it collects. The longer design also needs more room for the optical path, detector, and support hardware. 
+\subsection{Signal and Background in One Orbit}
 
-Fig. \ref{fig:area} shows how much collecting area each design has at the energies where most solar ALPs are expected. The bare CCD collects more signal photons, while the lobster-eye optic concentrates its signal onto a smaller part of the CCD. Counting events in this smaller region also reduces the number of background events from particles. If the spacecraft pointing shifts or the spot spreads out, a larger region may be needed to keep the same fraction of the signal. This would allow more background events into the measurement. 
+Fig.~\ref{fig:orbit} shows the observing geometry and predicted
+count rates in 30 s intervals for an example orbit starting on
+1 January 2026. The top panel shows the tangent altitude of the
+ray from the spacecraft toward the Sun. The shaded region marks
+the observing interval, when the ray points toward the Earth
+and its tangent altitude is below 120 km. The middle and bottom
+panels show rates within that interval.
+
+The middle panel shows the predicted background count rate.
+The bare CCD has the highest background rate throughout the
+interval. The focusing designs accept fewer background events
+because they count events only within a small region around
+the focused spot.
+
+The bottom panel shows the predicted solar ALP signal count rate.
+The signal is lowest near the middle of the observing interval,
+where the ray is shorter and more closely aligned with the
+geomagnetic field. Both effects reduce the integrated transverse
+field and lower the conversion probability. The signal rises
+toward both ends of the interval, where the rays graze the Earth's
+limb. The bare detector gives the highest signal rate, consistent
+with its larger effective area. Among the focusing payloads, the
+60 cm design gives the highest signal rate. Since the background
+also varies during the pass, the choice of observing interval
+depends on both rates.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_area.png}
-\caption{Solar Primakoff spectrum at $g_{a\gamma}=g_0$ (top) and modeled on-axis effective area including 50 $\mu$m silicon quantum efficiency (bottom). The bare CCD has the highest effective area across the band. Among the lobster-eye concepts, the 60 cm layout provides the most collecting area near the solar spectral peak.}
-\label{fig:area}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/fig_orbit.png}
+    \caption{One simulated orbit at 500 km altitude and
+    $51.6^\circ$ inclination. The top panel gives the Sun-ray
+    tangent altitude. The middle and bottom panels give the
+    background and expected solar ALP signal rates. Shading
+    marks the accepted observing interval.}
+    \label{fig:orbit}
 \end{figure}
+
+\subsection{One-Year Counts and Coupling Limits}
+
+Table~\ref{tab:trade} summarizes the one-year projections obtained
+by averaging the counts from four sampled orbits and scaling the
+result to one year. At the reference coupling $g_0$, the bare CCD
+collects about 3.8 times as many signal photons as the 60 cm design,
+while accepting about 312 times as many background events. The
+30 cm design has the lowest background and the fewest signal
+counts. Charged particles dominate the modeled background for all
+four payloads. The wider field of view of the bare CCD also admits
+more diffuse cosmic X-rays.
+
+\begin{table}[H]
+    \centering
+    \setlength{\tabcolsep}{1pt}
+    \caption{Projected one-year signal counts at $g_0$,
+    background counts, and 95\% coupling upper limits.
+    $A_{\mathrm{ext}}$ is the CCD area used to estimate
+    particle counts.}
+    \begin{tabular}{@{}lrrrr@{}}
+        \hline
+        Payload & $A_{\mathrm{ext}}$ & $N_s(g_0)$ & $N_b$ & $g_{95}$ \\
+        & (cm$^2$) & & & ($10^{-10}$ GeV$^{-1}$) \\
+        \hline
+        Bare CCD        & 10     & 61.60 & $2.994\times10^6$ & 2.72 \\
+        30 cm 6U        & 0.0110 & 4.14  & 2455             & 2.21 \\
+        40 cm 8U        & 0.0196 & 7.37  & 4327             & 2.05 \\
+        60 cm linear 6U & 0.0439 & 16.27 & 9605             & 1.86 \\
+        \hline
+    \end{tabular}
+    \label{tab:trade}
+\end{table}
+
+To estimate the sensitivity, the model assumes that the total number of recorded events equals the expected background rounded to the nearest integer. Because the background count fluctuates, a weak signal could still be present even if the total count agrees with the background prediction. The model uses a Poisson likelihood with a fixed background and a uniform prior on the nonnegative
+mean signal count \cite{helene1983upper}. The resulting 95\% upper credible limit, $N_{95}$, is the mean signal count below which 95\% of the posterior probability lies. It estimates how many ALP signal counts could be hidden by background fluctuations if the detector records about as many events as expected from the background alone.
+
+Solar ALP production and geomagnetic conversion each scale as
+$g_{a\gamma}^2$, so the expected X-ray signal scales as
+$g_{a\gamma}^4$. The coupling that would produce $N_{95}$ expected
+signal counts is
+
+\begin{equation}
+    g_{95}=g_0
+    \left[\frac{N_{95}}{N_s(g_0)}\right]^{1/4}.
+\end{equation}
+
+For the 60 cm linear design, the model assumes that 9605 events are recorded and obtains an upper limit of about 194 signal counts.
+The design gives 16.27 expected signal counts at $g_0$, so the count limit corresponds to $g_{95}\approx
+1.86\times10^{-10}\,\mathrm{GeV}^{-1}$. Stronger couplings would produce more X-rays and be less consistent with the assumed count.
+
+Fig.~\ref{fig:limits} shows that the 60 cm design gives the lowest projected coupling limit of the four payloads, about 32\% below the bare CCD result. Its smaller extraction region reduces
+the background enough to offset the loss of signal relative to the bare detector. The dashed line shows the CAST 2024 benchmark
+used in the plot. The best CubeSat projection is about 3.2 times higher than the more recent low-mass CAST limit of $5.8\times10^{-11}\,\mathrm{GeV}^{-1}$~\cite{cast2024extended}.
+
+CAST obtained its limit from measured data. It uses a strong laboratory magnet to convert solar axions and includes the measured energy and detector position of individual X-ray events
+in its likelihood~\cite{cast2024extended}. This study uses the
+Earth's magnetic field for conversion and estimates sensitivity from the total projected count in the 1-10 keV band. CAST's low
+background in the region where it expects the focused signal, together with its ability to use event energy and position, helps it constrain weaker couplings. In the CubeSat model,
+fluctuations in the much larger predicted background can hide a larger signal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/fig_limits.png}
+    \caption{Projected one-year 95\% upper limits on the
+    ALP-photon coupling for the four payload configurations.
+    The dashed line marks the CAST 2024 benchmark \cite{cast2024extended}.}
+    \label{fig:limits}
+\end{figure}
+
+\section{Observing Strategy and Background Monitoring}
+
+The one-orbit calculation predicts a stronger ALP signal near the
+start and end of the observing interval, when the Sun-directed ray
+passes close to Earth's limb. These views also carry a greater risk
+of solar X-ray contamination. Part of the solar disk may still be
+visible, and pointing errors can change how many direct solar X-rays reach the instrument. The detector can also register X-rays arriving from
+outside its main viewing direction. The same 120 km Sun-center tangent-altitude threshold is used for
+all four payloads to compare them over the same viewing intervals.
+The amount of solar X-ray contamination can still differ between
+payloads because their fields of view and off-axis responses differ.
+The current calculation sets direct and scattered solar X-ray counts
+to zero. Since the predicted ALP rate is highest near the ends of
+the observing window, solar contamination in these intervals could
+weaken the projected limits or change the relative performance of
+the payloads. A follow-up analysis would include the finite size of
+the solar disk, each payload's off-axis response, and atmospheric
+scattering when selecting the observing window.
+
+A particle monitor could track changes in the radiation environment
+during observations. For a focusing payload, events recorded outside
+the central spot could provide a second measure of changes in the CCD
+background. Calibration would show how these two measurements relate
+to the number of particle events accepted inside the spot. The spacecraft could also measure the background by pointing toward Earth slightly away from the Sun. Taking these measurements at similar angles to Earth’s limb and at similar cutoff rigidities would make them easier to compare with the Sun-directed observations.
+
+\section{Conclusion}
+
+This study used DarkNESS as the reference for a bare Skipper-CCD
+payload and compared it with three lobster-eye configurations for
+observing solar ALPs from low Earth orbit. The bare CCD collected
+the most expected signal photons, while the 60 cm linear 6U gave
+the strongest projected sensitivity. Its smaller extraction region
+reduced the expected background from about 2.99 million to 9605
+counts per year, while the expected signal decreased from 61.6 to
+16.3 counts at the reference coupling. This gave a projected
+one-year 95\% upper limit of $1.86\times10^{-10}\,\mathrm{GeV}^{-1}$,
+about 32\% lower than the bare CCD projection. The projected limit
+remains above the published low-mass CAST limit.
+
+The annual estimates are based on four sampled orbits and assume
+that the detector is available for the full duration of each accepted
+observing interval. This exposure assumption leaves out radiation-related observing
+interruptions and detector readout dead time. The 60 cm design
+also assumes a square extraction region about 2.1 mm wide.
+Pointing jitter or misalignment could spread the focused signal
+over a larger area, requiring a wider extraction region that
+admits more particle events. The particle background uses an illustrative
+normalization, and the model sets direct and scattered solar
+X-ray contributions to zero. The comparison therefore shows how
+focusing affects sensitivity under the modeled conditions. The
+improvement achievable in flight will depend on the measured
+background near the Earth's limb and the size of the extraction
+region needed to retain the focused signal.
+
+\section{Future Work}
+
+The annual count calculation could be refined by sampling more
+orbits and using finer time steps near the limb, where the
+conversion probability and atmospheric transmission can change
+rapidly. Including scattered solar X-rays and varying the
+grazing-altitude threshold would help identify which observing
+intervals contribute the most sensitivity. Extending the
+calculation to nonzero ALP masses would show how the projected
+limit changes when contributions along the ray no longer add
+coherently.
+
+DarkNESS-LE is a follow-up CubeSat concept motivated by both
+soft X-ray astronomy and searches for solar ALPs. A focusing
+payload could support observations of astrophysical soft X-ray
+sources as well as searches for X-rays produced by ALP
+conversion. One configuration for further study is an 8U
+spacecraft with a 40 cm lobster-eye optic and Single Electron Sensitive Readout (SiSeRO) CCDs \cite{chattopadhyay2022sisero}. The 60 cm linear 6U gives the best projected solar ALP sensitivity
+in this trade study. The 40 cm 8U is a candidate for the follow-up
+concept because it combines a wider modeled field of view with a
+broader spacecraft layout.
+The 40 cm sensitivity estimate assumes 50 $\mu$m of active silicon, as in the other configurations. Future work would evaluate whether the SiSERO detectors, lobster-eye optic, and spacecraft pointing can support observations of astrophysical soft X-ray sources and searches for X-rays from solar ALP conversion.
+Measuring how alignment and pointing errors affect the focused
+spot would help determine the detector area needed to capture
+the signal. The ALP count comparison could then be repeated
+using that area and a particle background calibrated for the
+detector.
 
 \clearpage
 
