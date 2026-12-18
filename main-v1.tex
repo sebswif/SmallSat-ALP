@@ -26,10 +26,11 @@
 \newif\ifpairwithccd
 \pairwithccdtrue
 \newcommand{\raypathcaption}{%
-    \caption{X-ray paths through a square-pore lobster-eye optic.
-    Double reflections contribute to the central spot, single
-    reflections form the cross-shaped arms, and unreflected rays
-    contribute to the unfocused component \cite{yuan2018einsteinprobe}.}
+    \caption{The cross arms contain source photons focused
+    in only one coordinate\cite{yuan2018einsteinprobe}.
+    Extending the extraction region along the arms would
+    recover some of these photons while admitting more
+    particle events.}
     \label{fig:lobstereye}%
 }
 
@@ -110,15 +111,19 @@ Although the DarkNESS detector configuration is suitable for its proposed scient
     \includegraphics[height=1.74in]{figures/MCM-hep1 (1).png}%
     \hspace{0.44in}%
     \includegraphics[height=1.74in,trim=0 35bp 0 35bp,clip]{fig_lobster_eye.png}
-    \caption{\textit{(left)} DarkNESS multi-chip module with four Skipper-CCDs\cite{alpine2025darkness}.
-    \textit{(right)} Square-pore lobster-eye optic\cite{yuan2018einsteinprobe}.}
+    \caption{The DarkNESS module with four Skipper-CCDs (left)\cite{alpine2025darkness} provides the bare-detector reference.
+    With a lobster-eye optic (right)\cite{yuan2018einsteinprobe}, the 60~cm design collects X-rays through an 81~cm$^2$
+    aperture while counting events in just 0.0439~cm$^2$ of silicon.}
     \label{DarkNESS Skipper-CCD}
 \end{figure*}
 \else
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/MCM-hep1 (1).png}
-    \caption{DarkNESS multi-chip module with four Skipper-CCDs\cite{alpine2025darkness}.}
+    \caption{The four Skipper-CCDs on the DarkNESS module\cite{alpine2025darkness}
+    provide the bare-detector reference. Without focusing,
+    a smaller extraction region rejects the same fraction of
+    uniformly distributed signal and particle events.}
     \label{DarkNESS Skipper-CCD}
 \end{figure}
 \fi
@@ -307,8 +312,12 @@ to partly cancel.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\linewidth,trim=78bp 21bp 78bp 21bp,clip]{figures/geometry.png}
-    \caption{Sun-dipole plane at 01:36:30 UTC on 19 October 2026. Sun-directed rays start at 500 km altitude and end where they intersect the 60 km shell. Color shows the magnitude of the integrated transverse field in T m. The dashed lines mark rays tangent to the 60 km shell.}
+    \includegraphics[width=0.94\linewidth]{fig_geometry.pdf}
+    \caption{The shorter upper grazing ray has twice the
+    transverse field integral of the lower ray. At the blind
+    spots the field points nearly along or against the ray.
+    Dashed lines graze the 60~km shell in the Sun--dipole
+    plane at 01:36:30~UTC on 19 October 2026.}
     \label{fig:geometry}
 \end{figure}
 
@@ -366,10 +375,11 @@ incident spectrum and the energy-dependent conversion probability.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{fig_area.pdf}
-    \caption{Incident solar Primakoff spectrum at $g_0$ (top)
-    and modeled on-axis effective area (bottom). The effective
-    area includes the quantum efficiency (QE) of 50~$\mu$m of
-    active silicon.}
+    \caption{At 3~keV (dotted line), near the peak of the
+    solar ALP spectrum, the 60~cm optic has four times the
+    on-axis effective area of the 30~cm optic despite having
+    less than half its entrance area. The flux assumes $g_0$
+    and all four detectors use 50~$\mu$m of active silicon.}
     \label{fig:area}
 \end{figure}
 
@@ -442,11 +452,11 @@ depends on both rates.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{fig_orbit.pdf}
-    \caption{One simulated orbit at 500 km altitude and
-    $51.6^\circ$ inclination. The top panel gives the Sun-ray
-    tangent altitude. The middle and bottom panels give the
-    background and expected solar ALP signal rates. Shading
-    marks the accepted observing interval.}
+    \caption{For the 60~cm design, the first and last five
+    minutes of the shaded 36-minute interval together account
+    for 78\% of the expected ALP signal and 20\% of the
+    modeled background in this orbit. The model excludes
+    direct and scattered solar X-rays.}
     \label{fig:orbit}
 \end{figure}
 
@@ -513,9 +523,11 @@ fluctuations in the much larger predicted background can hide a larger signal.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{fig_limits.pdf}
-    \caption{Projected one-year 95\% upper limits on the
-    ALP-photon coupling for the four payload configurations.
-    The dashed line marks the CAST 2024 benchmark \cite{cast2024extended}.}
+    \caption{Because the signal scales as $g_{a\gamma}^4$,
+    the 60~cm design would yield only 1.84 signal counts
+    in one year at the CAST 2024 limit (dashed line)\cite{cast2024extended}.
+    This is less than 1\% of its projected 95\% upper limit
+    of 194 signal counts.}
     \label{fig:limits}
 \end{figure}
 

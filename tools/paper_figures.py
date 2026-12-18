@@ -1,6 +1,7 @@
 """Rebuild the paper's vector figures from DarkNESS-LE (tested at fe96808).
 
     python tools/paper_figures.py path/to/DarkNESS-LE
+    python tools/paper_figures.py path/to/DarkNESS-LE --geometry-only
 
 Use that repository's Python dependencies. Its trade_results.json must contain
 the one-year study. The 30 s example orbit is computed separately as in fig_trade.
@@ -117,6 +118,120 @@ def optic():
     save(fig, "lobster_eye")
 
 
+def geometry_data(repo):
+    """Use the study's Sun–dipole plane, 4-degree sampling and IGRF ray integral."""
+    sys.path.insert(0, str(repo.resolve()))
+    from output import fig_geometry as geo
+
+    t = geo.Time(geo.TIME)
+    sun = geo.sun_direction(t)
+    g, h = geo.load_igrf(t.decimalyear)
+    up = -np.array([g[1, 1], h[1, 1], g[1, 0]])
+    up /= np.linalg.norm(up)
+    side = sun - (sun @ up) * up
+    basis = np.column_stack((side / np.linalg.norm(side), up))
+    rays = []
+    for angle in np.deg2rad(np.arange(0, 360, geo.STEP_DEG)):
+        r = geo.R_ORBIT * (np.cos(angle) * basis[:, 0] + np.sin(angle) * up)
+        if r @ sun >= 0 or np.linalg.norm(np.cross(r, sun)) >= geo.R_SHELL:
+            continue
+        ray = geo.los(r, sun, t, n=201, report=False)
+        start, end = ray["path_ecef_km"][[0, -1]] @ basis
+        field = ray["B_ecef_T"][0]
+        rays.append((*start, *end, *(field @ basis / np.linalg.norm(field)),
+                     ray["distance_km"][-1], ray["amplitude_Tm"]))
+    return dict(rays=np.array(rays), sun=sun @ basis, earth=geo.R_EARTH_KM,
+                orbit=geo.R_ORBIT, shell=geo.R_SHELL)
+
+
+def geometry(rays, sun, earth, orbit, shell):
+    """Set the map and its annotation column in points at final print size."""
+    fig = plt.figure(figsize=(WIDTH, 221/72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 225), ylim=(0, 221), aspect="equal")
+    ax.set_axis_off()
+    center = np.array([197., 126.])
+    scale = .0119
+    start = center + scale * rays[:, :2]
+    end = center + scale * rays[:, 2:4]
+    length, integral = rays[:, -2:].T
+    upper = rays[:, 1] > 0
+    high = np.argmax(np.where(upper, length, -np.inf))
+    low = np.argmax(np.where(~upper, length, -np.inf))
+    labels = [
+        (high, "Upper grazing ray", 209),
+        (np.argmin(np.where(upper, integral, np.inf)), "Upper blind spot", 179),
+        (np.argmin(length), "Near-nadir ray", 145),
+        (np.argmin(np.where(~upper, integral, np.inf)), "Lower blind spot", 105),
+        (low, "Lower grazing ray", 58),
+    ]
+    norm = mpl.colors.LogNorm(integral.min(), integral.max())
+    cmap = mpl.colormaps["viridis"]
+    ink = "#182632"
+
+    # Sparse ideal dipole guides. The colored rays use the full IGRF.
+    lat = np.linspace(-np.pi/2, np.pi/2, 800)
+    for radius in (1.09, 1.25, 1.5, 1.85, 2.4, 3.3, 5, 9, 18, 50):
+        r = radius * earth * np.cos(lat)**2
+        keep = (r > earth) & (r*np.cos(lat) < 9550) & (center[1]+scale*r*np.sin(lat) > 44)
+        r = np.where(keep, r, np.nan)
+        ax.plot(center[0]-scale*r*np.cos(lat), center[1]+scale*r*np.sin(lat),
+                color="#bfd1de", lw=.42, zorder=0)
+    for radius, fill, edge, style in [(earth, "#e5ebef", "none", "-"),
+                                      (shell, "none", "#546773", ":"),
+                                      (orbit, "none", "#546773", "-")]:
+        ax.add_patch(plt.Circle(center, scale*radius, fc=fill, ec=edge, ls=style, lw=.55))
+    for sign in (-1, 1):
+        tangent = center + sign * scale * shell * np.array([-sun[1], sun[0]])
+        ax.plot(*np.vstack((tangent, tangent - 93*sun)).T, ls=(0, (3, 2)),
+                color="#5e6972", lw=.6)
+    ax.plot([center[0]]*2, [44, 214], color="#587891", ls="-.", lw=.65)
+    ax.text(192, 125, "Dipole axis", rotation=90, ha="center", va="center",
+            fontsize=8, color="#405e75")
+    ax.text(158, 138, "Earth", fontsize=11, ha="center", color=ink)
+    tail = np.array([145, 122])
+    ax.annotate("", tail+31*sun, tail, arrowprops=dict(
+        arrowstyle="-|>", color="#ad5900", lw=1.4, shrinkA=0, shrinkB=0))
+    ax.text(159, 104, "To Sun", fontsize=8.5, ha="center", color="#874500")
+
+    selected = {i for i, _, _ in labels}
+    for i, (a, b) in enumerate(zip(start, end)):
+        ax.plot(*np.vstack((a, b)).T, color=cmap(norm(integral[i])),
+                lw=2.15 if i in selected else 1.35, solid_capstyle="butt", zorder=3)
+        # Leave room around the leaders and avoid covering colored ray starts.
+        if i in (5, 8, 13, 15, 19, 22, 26, 29, 31):
+            loc = a + (a-center) * .052
+            half = 3.7*rays[i, 4:6]
+            ax.annotate("", loc+half, loc-half, arrowprops=dict(
+                arrowstyle="-|>", color="#b72524", lw=.76, mutation_scale=5,
+                shrinkA=0, shrinkB=0), zorder=4)
+    for i, label, y in labels:
+        a = start[i]
+        ax.text(1, y+2.5, label, fontsize=8.5, weight="bold", color=ink)
+        value = f"{integral[i]:.2f}" if integral[i] < 10 else f"{integral[i]:.3g}"
+        if i in (high, low):
+            value = f"{integral[i]:.0f}"
+        ax.text(1, y-7.7, f"({length[i]:.0f} km, {value} T m)", fontsize=8, color=ink)
+        ax.plot([73, a[0]-20, a[0]], [y, y, a[1]], lw=.6, color="#394956", zorder=5)
+        ax.plot(*a, marker="o", ms=3.7, mec=ink, mew=.65,
+                mfc=cmap(norm(integral[i])), zorder=6)
+    ax.plot([1, 1+2000*scale], [34, 34], marker="|", ms=4, lw=.9, color=ink)
+    ax.text(29, 34, "2000 km", va="center", fontsize=7.5)
+    ax.plot([75, 88], [34, 34], color="#a4bdcf", lw=.8)
+    ax.text(91, 34, "Dipole field lines", va="center", fontsize=7.5)
+    ax.annotate("", (174, 34), (158, 34), arrowprops=dict(
+        arrowstyle="-|>", color="#b72524", lw=.85, mutation_scale=6))
+    ax.text(176, 34, "Local field", va="center", fontsize=7.5)
+    cax = fig.add_axes([82/225, 16/221, 140/225, 6/221])
+    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap),
+                       cax=cax, orientation="horizontal")
+    ticks = [1, 2, 5, 10, 20, 50]
+    bar.set_ticks(ticks, labels=ticks)
+    bar.ax.tick_params(direction="out", length=2)
+    bar.minorticks_off()
+    ax.text(1, 18, "Field integral (T m)", va="center", fontsize=8.5, color=ink)
+    save(fig, "geometry")
+
+
 def area(d):
     fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(WIDTH, 2.75),
                                      height_ratios=(1, 1.6))
@@ -182,13 +297,19 @@ def limits(d):
     fig, ax = plt.subplots(figsize=(WIDTH, 1.52))
     fig.subplots_adjust(left=.31, right=.955, top=.753, bottom=.24)
     cast = d["cast"] / 1e-10
-    ax.set(xlim=(0, 3), ylim=(3.5, -.5), yticks=range(4), yticklabels=NAMES,
+    ax.set(xlim=(0, 3.16), ylim=(3.5, -.5), yticks=range(4), yticklabels=NAMES,
            xlabel=r"$g_{95}$ ($10^{-10}$ GeV$^{-1}$)")
     ax.tick_params(axis="y", length=0)
     ax.xaxis.set_major_locator(mpl.ticker.MultipleLocator(.5))
-    ax.axvline(cast, color="#383b40", lw=.85, ls=(0, (3, 2)))
-    for i, value in enumerate(d["limits"] / 1e-10):
-        ax.plot(value, i, marker=MARKERS[i], color=COLORS[i], ms=4.7)
+    ax.grid(False, axis="y")
+    ax.grid(True, axis="x")
+    # Use a light fill so the CAST reference stays visible across every bar.
+    fills = [.56 + .44 * np.array(mpl.colors.to_rgb(c)) for c in COLORS]
+    bars = ax.barh(range(4), d["limits"] / 1e-10, height=.54,
+                   color=fills, edgecolor=COLORS, linewidth=.65)
+    ax.bar_label(bars, fmt="%.2f", padding=2, fontsize=7.5,
+                 bbox=dict(facecolor="white", edgecolor="none", pad=.4))
+    ax.axvline(cast, color="#15191d", lw=.95, ls=(0, (3, 1.8)))
     ratio = ax.secondary_xaxis("top", functions=(lambda x: x/cast, lambda y: y*cast))
     ratio.set_xticks(range(1, 6))
     ratio.set_xlabel(r"$g_{95}$ / CAST 2024 limit")
@@ -223,4 +344,9 @@ def render(d):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path, help="DarkNESS-LE repository root")
-    render(study_data(parser.parse_args().repo))
+    parser.add_argument("--geometry-only", action="store_true", help="Only rebuild Figure 3")
+    args = parser.parse_args()
+    if not args.geometry_only:
+        render(study_data(args.repo))
+    paper_style()
+    geometry(**geometry_data(args.repo))
